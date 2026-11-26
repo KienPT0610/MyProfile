@@ -1,302 +1,206 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Kien PT Profile</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="./img/icontitle.png">
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="./script/script.js"></script>
-    <link rel="stylesheet" href="./src/style.css">
-    <style>
-    body, h1,h2,h3,h4,h5,h6 {font-family: "Montserrat", sans-serif; color: antiquewhite;}
-    .w3-pink,.w3-hover-pink:hover{color:#fff!important;background-color:#bc2f5e!important}
-    .w3-row-padding img {margin-bottom: 12px}
-    /* Set the width of the sidebar to 120px */
-    .w3-sidebar {width: 120px;background: #a90e47;}
-    /* Add a left margin to the "page content" that matches the width of the sidebar (120px) */
-    #main {margin-left: 120px;}
-    /* Remove margins from "page content" on small screens */
-    @media only screen and (max-width: 600px) {#main {margin-left: 0}}      
-    </style>
-  </head>
-<body class="w3-pink">
-  <div id="sakura"></div>
-  <script src="script2.js"></script>
-<!-- Icon Bar (Sidebar - hidden on small screens) -->
-<nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center">
-  <!-- Avatar image in top left corner -->
-  <img src="./img/avata.jpg" style="width:100%">
-  <a href="#" class="w3-bar-item w3-button w3-padding-large w3-pink">
-    <i class="fa fa-home w3-xxlarge"></i>
-    <p>HOME</p>
-  </a>
-  <a href="#about" class="w3-bar-item w3-button w3-padding-large w3-hover-pink">
-    <i class="fa fa-user w3-xxlarge"></i>
-    <p>ABOUT</p>
-  </a>
-  <a href="#photos" class="w3-bar-item w3-button w3-padding-large w3-hover-pink">
-    <i class="fa fa-eye w3-xxlarge"></i>
-    <p>PHOTOS</p>
-  </a>
-  <a href="#project" class="w3-bar-item w3-button w3-padding-large w3-hover-pink">
-    <i class="fa fa-dropbox w3-xxlarge"></i>
-    <!-- <i class="fa fa-code w3-xxlarge"></i>  -->
-    <p>PROJECT</p>
-  </a>
-  <a href="#contact" class="w3-bar-item w3-button w3-padding-large w3-hover-pink">
-    <i class="fa fa-envelope w3-xxlarge"></i>
-    <p>CONTACT</p>
-  </a>
-</nav>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kien PT — Profile</title>
+  <meta name="description" content="Pham Trung Kien (John Belus) — software developer: C/C++, Java, Python, web and Solidity smart contracts.">
+  <link rel="icon" href="./img/icontitle.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/effects.css">
+  <link rel="stylesheet" href="./src/jade.css">
+  <link rel="stylesheet" href="./src/components.css">
+  <link rel="stylesheet" href="./src/fanmenu.css">
+  <link rel="stylesheet" href="./src/seal.css">
+  <link rel="stylesheet" href="./src/introseal.css">
+  <link rel="stylesheet" href="./src/avatar.css">
+  <script src="./script/script.js"></script>
+  <script src="./script/effects.js" defer></script>
+  <script src="./script/fly.js" defer></script>
+  <script src="./script/creatures.js" defer></script>
+  <script src="./script/fan.js" defer></script>
+  <script src="./script/ancient.js" defer></script>
+</head>
+<body>
+  <div id="sakura" aria-hidden="true"></div>
+  <script src="./script2.js"></script>
 
-<!-- Navbar on small screens (Hidden on medium and large screens) -->
-<div class="w3-top w3-hide-large w3-hide-medium" id="myNavbar">
-  <div class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small">
-    <a href="#" class="w3-bar-item w3-button" style="width:25% !important">HOME</a>
-    <a href="#about" class="w3-bar-item w3-button" style="width:25% !important">ABOUT</a>
-    <!-- <a href="#photos" class="w3-bar-item w3-button" style="width:25% !important">PHOTOS</a> -->
-    <a href="#project" class="w3-bar-item w3-button" style="width:25% !important">PROJECT</a>
-    <a href="#contact" class="w3-bar-item w3-button" style="width:25% !important">CONTACT</a>
-  </div>
-</div>
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar">
+    <a href="#home" class="brand" aria-label="Home">K</a>
+    <nav aria-label="Primary">
+      <a href="#home" class="active"><i class="fa fa-home"></i>Home</a>
+      <a href="#about"><i class="fa fa-user"></i>About</a>
+      <a href="skills.html"><i class="fa fa-cogs"></i>Skills</a>
+      <a href="experience.html"><i class="fa fa-graduation-cap"></i>Experience</a>
+      <a href="projects.html"><i class="fa fa-briefcase"></i>Projects</a>
+      <a href="#contact"><i class="fa fa-envelope"></i>Contact</a>
+    </nav>
+  </aside>
 
-<!-- Page Content -->
-<div class="w3-padding-large" id="main">
-  <!-- Header/Home -->
-  <header class="w3-container w3-padding-32 w3-center" style="background-color: #a90e47;" id="home">
-    <h1 class="w3-jumbo"><span class="w3-hide-small">I'm</span> John Belus.</h1>
-    <img src="./img/avata.jpg" alt="boy" class="w3-image" width="992" height="1108">
-  </header>
+  <!-- Top bar (mobile) -->
+  <nav class="topbar" aria-label="Primary mobile">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-  <!-- About Section -->
-  <div class="w3-content w3-justify w3-text-white w3-padding-64" id="about">
-    <h2 class="w3-text-light-grey">Pham Trung Kien </h2>
-    <hr style="width:200px" class="w3-opacity">
-    <p>
-        Nick Name: John Belus<br>
-        Sex: <i class= "fa fa-mars"></i><br>
-        Kien PT is a concept <br>
-        The efforts of the present are the results of the future
-    </p>
-    <h3 class="w3-padding-16 w3-text-light-grey">My Skills Code</h3>
-    <p class="w3-wide">C, C++, java, python, html, scss, js</p>
-    <div class="w3-white">
-      <div class="w3-dark" style="height:28px;width:95%; background-color: #481226;"></div>
-    </div>
-    <p class="w3-wide">Solidity</p>
-    <div class="w3-white">
-      <div class="w3-dark" style="height:28px;width:90%; background-color: #481226;"></div>
-    </div>
-    <p class="w3-wide">Git, DSA, OOP</p>
-    <div class="w3-white">
-      <div class="w3-dark" style="height:28px;width:95%; background-color: #481226;"></div>
-    </div>
-    <p class="w3-wide">Design</p>
-    <div class="w3-white">
-      <div class="w3-dark" style="height:28px;width:60%; background-color: #481226;"></div>
-    </div><br>
-    
-    <div class="w3-row w3-center w3-padding-16 w3-section w3-light-grey">
-      <div class="w3-quarter w3-section">
-        <span class="w3-xlarge">11+</span><br>
-        Partners
-      </div>
-      <div class="w3-quarter w3-section">
-        <span class="w3-xlarge">55+</span><br>
-        Projects Done
-      </div>
-      <div class="w3-quarter w3-section">
-        <span class="w3-xlarge">89+</span><br>
-        Happy Clients
-      </div>
-      <div class="w3-quarter w3-section">
-        <span class="w3-xlarge">150+</span><br>
-        Meetings
-      </div>
-    </div>
+  <main id="main">
 
-    <button class="w3-button w3-light-grey w3-padding-large w3-section">
-      <i class="fa fa-download"></i> Download Resume
-    </button>
-    
-    <!-- Grid for pricing tables -->
-    <!-- <h3 class="w3-padding-16 w3-text-light-grey">My Price</h3>
-    <div class="w3-row-padding" style="margin:0 -16px">
-      <div class="w3-half w3-margin-bottom">
-        <ul class="w3-ul w3-white w3-center w3-opacity w3-hover-opacity-off">
-          <li class="w3-dark-grey w3-xlarge w3-padding-32">Basic</li>
-          <li class="w3-padding-16">Web Design</li>
-          <li class="w3-padding-16">Photography</li>
-          <li class="w3-padding-16">5GB Storage</li>
-          <li class="w3-padding-16">Mail Support</li>
-          <li class="w3-padding-16">  
-            <h2>$ 10</h2>
-            <span class="w3-opacity">per month</span>
-          </li>
-          <li class="w3-light-grey w3-padding-24">
-            <button class="w3-button w3-white w3-padding-large w3-hover-black">Sign Up</button>
-          </li>
-        </ul>
-      </div>
-
-      <div class="w3-half">
-        <ul class="w3-ul w3-white w3-center w3-opacity w3-hover-opacity-off">
-          <li class="w3-dark-grey w3-xlarge w3-padding-32">Pro</li>
-          <li class="w3-padding-16">Web Design</li>
-          <li class="w3-padding-16">Photography</li>
-          <li class="w3-padding-16">50GB Storage</li>
-          <li class="w3-padding-16">Endless Support</li>
-          <li class="w3-padding-16">
-            <h2>$ 25</h2>
-            <span class="w3-opacity">per month</span>
-          </li>
-          <li class="w3-light-grey w3-padding-24">
-            <button class="w3-button w3-white w3-padding-large w3-hover-black">Sign Up</button>
-          </li>
-        </ul>
-      </div>
-    </div> -->
-    
-    <!-- Testimonials -->
-    <!-- <h3 class="w3-padding-24 w3-text-light-grey">My Reputation</h3>  
-    <img src="https://www.w3schools.com/w3images/bandmember.jpg" alt="Avatar" class="w3-left w3-circle w3-margin-right" style="width:80px">
-    <p><span class="w3-large w3-margin-right">Chris Fox.</span> CEO at Mighty Schools.</p>
-    <p>John Doe saved us from a web disaster.</p><br>
-    
-    <img src="https://www.w3schools.com/w3images/avatar_g2.jpg" alt="Avatar" class="w3-left w3-circle w3-margin-right" style="width:80px">
-    <p><span class="w3-large w3-margin-right">Rebecca Flex.</span> CEO at Company.</p>
-    <p>No one is better than John Doe.</p>
-  </div> -->
-  
-  <!-- Portfolio Section -->
-  <!-- <div class="w3-padding-64 w3-content" id="photos">
-    <h2 class="w3-text-light-grey">My Photos</h2>
-    <hr style="width:200px" class="w3-opacity"> -->
-
-    <!-- Grid for photos -->
-    <!-- <div class="w3-row-padding" style="margin:0 -16px">
-      <div class="w3-half">
-        <img src="https://www.w3schools.com/w3images/wedding.jpg" style="width:100%">
-        <img src="https://www.w3schools.com/w3images/rocks.jpg" style="width:100%">
-        <img src="https://www.w3schools.com/w3images/sailboat.jpg" style="width:100%">
-      </div>
-
-      <div class="w3-half">
-        <img src="https://www.w3schools.com/w3images/underwater.jpg" style="width:100%">
-        <img src="https://www.w3schools.com/w3images/chef.jpg" style="width:100%">
-        <img src="https://www.w3schools.com/w3images/wedding.jpg" style="width:100%">
-        <img src="https://www.w3schools.com/w3images/p6.jpg" style="width:100%">
-      </div> -->
-    <!-- End photo grid -->
-    <!-- </div> -->
-  <!-- End Portfolio Section -->
-  <!-- </div> -->
-
-  <!-- Project of me -->
-  <div class=" w3-content w3-text-white" id="project">
-    <h2 class="w3-text-light-grey">My Project</h2>
-    <hr style="width:200px" class="w3-opacity">
-
-    <div class="w3-section">
-        
-        <p> <i class="fa fa fa-user-circle-o fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> My profile of me
-          <button class="w3-margin-left view" onclick='openTab("./index.html")'>
-            <i class="fa fa-eye"></i> View
-          </button>
-        </p>
-
-        <p> <i class="fa fa-gears fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Tool tiktok, facebook
-          <button class="w3-margin-left" onclick='openLink("https://github.com/KienPT0610/tiktok2")'>
-            <i class="fa fa-eye"></i> View
-          </button>
-        </p>
-
-        <p> <i class="fa fa-file-code-o fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Source code PTIT
-          <button class="w3-margin-left" onclick='openLink("https://github.com/KienPT0610/COPEPTIT")'>
-            <i class="fa fa-eye"></i> View
-          </button>
-        </p>
-
-        <p> <i class="fa fa-code fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> SmartContract
-          <button class="w3-margin-left" id="show-menu-smartcontract" onclick='display("show-menu-smartcontract", "smart-contract-menu")'>
-            <i class="fa fa-eye"></i> View
-          </button>
-          <div id="smart-contract-menu" style="display: none;">
-            <p>o day nay</p>
+    <!-- Hero -->
+    <header class="hero" id="home">
+      <div class="vtext" aria-hidden="true">Dragon &amp; Phoenix · Jade Scroll</div>
+      <div class="seal" aria-hidden="true">KP</div>
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Portfolio</span>
+          <h1>I'm <em>John Belus</em></h1>
+          <p class="role">Pham Trung Kien — Software Developer</p>
+          <p class="lead">Kien PT is a concept. The efforts of the present are the results of the future.</p>
+          <div class="btn-row">
+            <a href="projects.html" class="btn btn-gold">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
           </div>
-        </p>
-
+        </div>
+        <div class="portrait reveal">
+          <img src="./img/avata.jpg" alt="Portrait of Pham Trung Kien">
+        </div>
       </div>
-    </div>
-  </div>
+    </header>
 
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="reveal">
+        <span class="eyebrow">About</span>
+        <h2 class="section-title">Pham Trung Kien</h2>
+        <hr class="rule">
+      </div>
 
-  <!-- Contact Section -->
-  <div class="w3-padding-64 w3-content w3-text-white" id="contact">
-    <h2 class="w3-text-light-grey">Contact Me</h2>
-    <hr style="width:200px" class="w3-opacity">
+      <div class="about-grid">
+        <div class="reveal">
+          <ul class="facts">
+            <li><span>Nickname</span><span>John Belus</span></li>
+            <li><span>Gender</span><span><i class="fa fa-mars"></i> Male</span></li>
+            <li><span>Location</span><span>Ha Noi, Vietnam</span></li>
+          </ul>
+          <p class="quote">“The efforts of the present are the results of the future.”</p>
+        </div>
 
-    <div class="w3-section">
-      <p><i class="fa fa-map-marker fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Chinh Kinh, Nhan Chinh, Thanh Xuan, Ha Noi</p>
-      <p><i class="fa fa-phone fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Phone: 0867.576.501</p>
-      <p><i class="fa fa-envelope fa-fw w3-text-white w3-xxlarge w3-margin-right"> </i> Email: fbkienpt@mail.com</p>
-      <p><a href="https://www.facebook.com/kienpt.pt/"><i class="fa fa-facebook-official fa-fw w3-text-white w3-xxlarge w3-margin-right"></i></a>Click on the icon</p>
-      <p><a href="https://github.com/KienPT0610"><i class="fa fa-github fa-fw w3-text-white w3-xxlarge w3-margin-right"></i></a>Click on the icon</p>
-    </div><br>
-    <p>Let's get in touch. Send me a message:</p>
+        <div class="reveal">
+          <h3 class="sub-title">Skills</h3>
+          <div class="skill">
+            <div class="skill-head"><span>C, C++, Java, Python, HTML, SCSS, JS</span><span>95%</span></div>
+            <div class="bar"><i style="--w:95%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><span>Solidity</span><span>90%</span></div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><span>Git, DSA, OOP</span><span>95%</span></div>
+            <div class="bar"><i style="--w:95%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><span>Design</span><span>60%</span></div>
+            <div class="bar"><i style="--w:60%"></i></div>
+          </div>
+        </div>
+      </div>
 
-    <form action="/action_page.php" target="_blank">
-      <p><input class="w3-input w3-padding-16" type="text" placeholder="Name" required name="Name"></p>
-      <p><input class="w3-input w3-padding-16" type="text" placeholder="Email" required name="Email"></p>
-      <p><input class="w3-input w3-padding-16" type="text" placeholder="Subject" required name="Subject"></p>
-      <p><input class="w3-input w3-padding-16" type="text" placeholder="Message" required name="Message"></p>
-      <p>
-        <button class="w3-button w3-light-grey w3-padding-large" type="submit">
-          <i class="fa fa-paper-plane"></i> SEND MESSAGE
-        </button>
-      </p>
-    </form>
-  <!-- End Contact Section -->
-  </div>
-  
-<!-- Footer. This section contains an ad for W3Schools Spaces. You can leave it to support us. -->
-<footer class="w3-content w3-padding-64 w3-text-light-grey w3-xlarge">
-  <i class="fa fa-facebook-official w3-hover-opacity"></i>
-  <i class="fa fa-instagram w3-hover-opacity"></i>
-  <i class="fa fa-snapchat w3-hover-opacity"></i>
-  <i class="fa fa-pinterest-p w3-hover-opacity"></i>
-  <i class="fa fa-twitter w3-hover-opacity"></i>
-  <i class="fa fa-linkedin w3-hover-opacity"></i>
- <!-- End footer -->
-</footer>
-<script src="./Sakura/dist/sakura.css" text="text/javascript"></script>
-    <script>
-      var sakura = new Sakura('body', {
-        colors: [
-          {
-            gradientColorStart: 'rgba(255, 183, 197, 0.9)',
-            gradientColorEnd: 'rgba(255, 197, 208, 0.9)',
-            gradientColorDegree: 120,
-          },
-          {
-            gradientColorStart: 'rgba(255,189,189)',
-            gradientColorEnd: 'rgba(227,170,181)',
-            gradientColorDegree: 120,
-          },
-          {
-            gradientColorStart: 'rgba(212,152,163)',
-            gradientColorEnd: 'rgba(242,185,196)',
-            gradientColorDegree: 120,
-          },
-        ],
-        delay: 200,
-      });
-    </script> 
-<!-- END PAGE CONTENT -->
-</div>
+      <div class="stats reveal">
+        <div class="stat"><strong>11+</strong><span>Partners</span></div>
+        <div class="stat"><strong>55+</strong><span>Projects Done</span></div>
+        <div class="stat"><strong>89+</strong><span>Happy Clients</span></div>
+        <div class="stat"><strong>150+</strong><span>Meetings</span></div>
+      </div>
 
+      <div class="btn-row reveal" style="margin-top:40px">
+        <button class="btn btn-ghost" type="button"><i class="fa fa-download"></i> Download Resume</button>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="project">
+      <div class="reveal">
+        <span class="eyebrow">Work</span>
+        <h2 class="section-title">Selected Projects</h2>
+        <hr class="rule">
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon"><i class="fa fa-user-circle-o"></i></div>
+          <h3>Personal Profile</h3>
+          <p>This portfolio website — a personal profile of me.</p>
+          <button class="link" type="button" onclick="openTab('./index.html')">View <i class="fa fa-long-arrow-right"></i></button>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon"><i class="fa fa-gears"></i></div>
+          <h3>Social Media Tools</h3>
+          <p>Automation tools for TikTok and Facebook.</p>
+          <button class="link" type="button" onclick="openLink('https://github.com/KienPT0610/tiktok2')">View <i class="fa fa-long-arrow-right"></i></button>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon"><i class="fa fa-file-code-o"></i></div>
+          <h3>PTIT Source Code</h3>
+          <p>Collected source code and solutions from PTIT.</p>
+          <button class="link" type="button" onclick="openLink('https://github.com/KienPT0610/COPEPTIT')">View <i class="fa fa-long-arrow-right"></i></button>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon"><i class="fa fa-code"></i></div>
+          <h3>Smart Contract</h3>
+          <p>Solidity smart contract projects.</p>
+          <button class="link" id="show-menu-smartcontract" type="button" onclick="display('show-menu-smartcontract','smart-contract-menu')">View <i class="fa fa-long-arrow-down"></i></button>
+          <div class="detail" id="smart-contract-menu">Details coming soon.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-title">Let's get in touch</h2>
+        <hr class="rule">
+      </div>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <ul class="contact-list">
+            <li><i class="fa fa-map-marker"></i><div><b>Address</b>Chinh Kinh, Nhan Chinh, Thanh Xuan, Ha Noi</div></li>
+            <li><i class="fa fa-phone"></i><div><b>Phone</b><a href="tel:0867576501">0867.576.501</a></div></li>
+            <li><i class="fa fa-envelope"></i><div><b>Email</b><a href="mailto:fbkienpt@mail.com">fbkienpt@mail.com</a></div></li>
+          </ul>
+          <div class="socials">
+            <a href="https://www.facebook.com/kienpt.pt/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
+            <a href="https://github.com/KienPT0610" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa fa-github"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="Name" placeholder="Your name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="Email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-subject">Subject</label><input id="f-subject" type="text" name="Subject" placeholder="Subject" required></div>
+          <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="Message" placeholder="Write your message…" required></textarea></div>
+          <div><button class="btn btn-gold" type="submit"><i class="fa fa-paper-plane"></i> Send Message</button></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="ornament">✦ ✦ ✦</div>
+      © 2026 Pham Trung Kien. All rights reserved.
+    </footer>
+  </main>
 </body>
 </html>

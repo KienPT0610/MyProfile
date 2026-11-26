@@ -1,0 +1,33 @@
+/* ==========================================================
+   Avatar: circular portrait inside a thin moon ring with
+   auspicious clouds (the gold circle behind it is unchanged)
+   ========================================================== */
+.hero .portrait { max-width: 400px; aspect-ratio: 1 / 1; margin-left: auto; margin-right: 24px; }
+.hero .portrait::before { content: none; }
+.hero .portrait img {
+    width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 24%;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #04140f, 0 0 0 6px rgba(224, 196, 116, .55), 0 28px 70px rgba(0, 0, 0, .6), 0 0 60px rgba(47, 184, 148, .22);
+}
+
+.portrait-ring {
+    position: absolute; left: -22%; top: -22%; width: 144%; height: 144%; z-index: 3;
+    pointer-events: none; overflow: visible; filter: drop-shadow(0 0 8px rgba(224, 196, 116, .4));
+}
+.portrait-ring .ring-main { animation: ringGlow 5s ease-in-out infinite; }
+@keyframes ringGlow { 50% { opacity: .78; } }
+.portrait-ring .drift { animation: cloudDrift 9s ease-in-out infinite alternate; }
+.portrait-ring .drift.b { animation-duration: 11s; animation-delay: -3s; }
+.portrait-ring .drift.c { animation-duration: 10s; animation-delay: -6s; }
+.portrait-ring .drift.d { animation-duration: 12s; animation-delay: -1s; }
+@keyframes cloudDrift { 0% { transform: translate(-2.2px, 1.2px); } 50% { transform: translate(.6px, -1.6px); } 100% { transform: translate(2.8px, .8px); } }
+.portrait-ring .tw { animation: twinkle 3.4s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+@media (max-width: 900px) { .hero .portrait { margin-right: auto; max-width: 320px; } }
+@media (prefers-reduced-motion: reduce) {
+    .portrait-ring .ring-main, .portrait-ring .drift, .portrait-ring .tw { animation: none; }
+}
+
+/* the vertical tagline + seal collide with the ring on narrower screens */
+@media (max-width: 1680px) { .hero .vtext, .hero .seal { display: none; } }

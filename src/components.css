@@ -1,0 +1,150 @@
+/* ==========================================================
+   Ancient-style components: cards, buttons, inputs, tags
+   (loaded after jade.css)
+   ========================================================== */
+@property --cc { syntax: "<color>"; inherits: true; initial-value: #b08d3c; }
+@property --fc { syntax: "<color>"; inherits: true; initial-value: #b08d3c; }
+
+/* ---------- Cards: paper plaques with gold corner brackets ---------- */
+.section .card, .section .project-detail {
+    --cc: #b08d3c;
+    border-radius: 2px;
+    border: 1px solid rgba(138, 104, 32, .4);
+    background:
+        linear-gradient(var(--cc), var(--cc)) left 8px top 8px / 18px 2px no-repeat,
+        linear-gradient(var(--cc), var(--cc)) left 8px top 8px / 2px 18px no-repeat,
+        linear-gradient(var(--cc), var(--cc)) right 8px top 8px / 18px 2px no-repeat,
+        linear-gradient(var(--cc), var(--cc)) right 8px top 8px / 2px 18px no-repeat,
+        linear-gradient(var(--cc), var(--cc)) left 8px bottom 8px / 18px 2px no-repeat,
+        linear-gradient(var(--cc), var(--cc)) left 8px bottom 8px / 2px 18px no-repeat,
+        linear-gradient(var(--cc), var(--cc)) right 8px bottom 8px / 18px 2px no-repeat,
+        linear-gradient(var(--cc), var(--cc)) right 8px bottom 8px / 2px 18px no-repeat,
+        radial-gradient(ellipse at 100% 0%, rgba(110, 200, 170, .16), transparent 55%),
+        linear-gradient(160deg, rgba(255, 255, 254, .9), rgba(236, 244, 232, .92));
+    box-shadow: 0 0 0 4px rgba(238, 246, 234, .9), 0 0 0 5px rgba(138, 104, 32, .28), 0 10px 24px rgba(10, 70, 55, .12);
+    transition: --cc .35s, transform .3s, box-shadow .3s, border-color .3s;
+}
+.section .card { padding: 34px 32px; }
+.section .project-detail { padding: 34px; }
+.section .card:hover, .section .project-detail:hover {
+    --cc: #0b8a68; border-color: rgba(11, 138, 104, .55);
+    box-shadow: 0 0 0 4px rgba(238, 246, 234, .95), 0 0 0 5px rgba(11, 138, 104, .45), 0 20px 40px rgba(10, 70, 55, .22);
+}
+.section .card::before, .section .project-detail::before { border-radius: 2px; }
+
+/* lozenge seal instead of a round icon */
+.section .card .icon {
+    width: 46px; height: 46px; border-radius: 3px; margin: 6px 0 26px 6px;
+    transform: rotate(45deg);
+    border: 1px solid #8a6820; background: linear-gradient(135deg, #f7efd2, #e8dcae);
+    color: #0b6b52; box-shadow: 0 0 0 3px rgba(238, 246, 234, .9), 0 0 0 4px rgba(138, 104, 32, .35);
+    transition: transform .6s cubic-bezier(.3, 1.3, .4, 1), background .35s, color .35s;
+}
+.section .card .icon i { transform: rotate(-45deg); transition: transform .6s cubic-bezier(.3, 1.3, .4, 1); font-size: 19px; }
+.section .card:hover .icon {
+    transform: rotate(225deg); background: linear-gradient(135deg, #12886b, #0a5a45);
+    color: #f3e3b0; border-color: #d6b26e;
+}
+.section .card:hover .icon i { transform: rotate(-225deg); }
+.section .card .icon::after { border-radius: 3px; inset: -9px; border-color: #8a6820; }
+
+/* title with an ornamental underline */
+.section .card h3 { position: relative; padding-bottom: 14px; margin-bottom: 14px; letter-spacing: .02em; }
+.section .card h3::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 7px;
+    background:
+        linear-gradient(#8a6820, #8a6820) left center / 26px 1px no-repeat,
+        linear-gradient(#8a6820, #8a6820) right center / 26px 1px no-repeat,
+        linear-gradient(45deg, transparent 44%, #8a6820 45% 55%, transparent 56%) center / 7px 7px no-repeat;
+}
+
+/* ---------- Buttons: lacquered jade tablets with gold inlay ---------- */
+.btn {
+    border: 0; border-radius: 2px; padding: 16px 40px 16px 36px;
+    font-family: var(--brush); font-weight: 600; font-size: 12.5px; letter-spacing: .22em;
+    clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+.btn-gold, .section .btn-gold {
+    background: linear-gradient(180deg, #1a9578 0%, #0c6a53 55%, #08503f 100%);
+    color: #f6e7b4; text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+    box-shadow: inset 0 0 0 1px #d6b26e, inset 0 0 0 4px #0a4a39, inset 0 0 0 5px rgba(214, 178, 110, .75), inset 0 8px 14px rgba(255, 255, 255, .12);
+}
+.btn-gold:hover, .section .btn-gold:hover {
+    background: linear-gradient(180deg, #22ab8b 0%, #0f7b60 55%, #0a5c49 100%); color: #fff6d6;
+    box-shadow: inset 0 0 0 1px #f0d58a, inset 0 0 0 4px #0a4a39, inset 0 0 0 5px #f0d58a, inset 0 8px 14px rgba(255, 255, 255, .18);
+}
+.btn-ghost, .section .btn-ghost {
+    background: rgba(255, 255, 255, .02); color: var(--gold);
+    box-shadow: inset 0 0 0 1px rgba(214, 178, 110, .85), inset 0 0 0 5px rgba(214, 178, 110, .4);
+}
+.section .btn-ghost {
+    color: #0b6b52; background: rgba(255, 255, 255, .35);
+    box-shadow: inset 0 0 0 1px #8a6820, inset 0 0 0 5px rgba(138, 104, 32, .35);
+}
+.btn-ghost:hover { background: rgba(214, 178, 110, .14); color: var(--gold-soft); }
+.section .btn-ghost:hover { background: rgba(11, 107, 82, .12); color: #08503f; }
+.btn i { margin-right: 4px; }
+
+/* card links: underline-grows plaque text */
+.section .card .link { font-family: var(--brush); font-weight: 600; letter-spacing: .22em; gap: 12px; }
+.section .card .link::before { content: ""; width: 24px; height: 1px; background: #8a6820; transition: width .3s; order: 2; }
+.section .card .link i { order: 3; }
+.section .card .link:hover::before { width: 46px; }
+
+/* tags as bamboo slips */
+.section .tags li {
+    border-radius: 1px; border: 1px solid rgba(138, 104, 32, .35); border-left: 3px solid #8a6820;
+    background: linear-gradient(90deg, rgba(240, 230, 190, .55), rgba(255, 255, 255, .5));
+    padding: 5px 14px 5px 11px; letter-spacing: .05em;
+}
+.section .tags li:hover {
+    background: linear-gradient(90deg, #12886b, #0a5a45); color: #f3e3b0;
+    border-color: #0a5a45; border-left-color: #d6b26e;
+}
+
+/* social buttons: lozenges */
+.socials a {
+    border-radius: 3px; transform: rotate(45deg); width: 42px; height: 42px; margin: 4px 12px 4px 4px; border-color: #8a6820;
+}
+.socials a i { transform: rotate(-45deg); }
+.socials a:hover { transform: rotate(45deg) scale(1.1); }
+
+/* ---------- Form fields: paper slips with corner marks and a double frame ---------- */
+.field label {
+    font-family: var(--brush); font-weight: 600; letter-spacing: .22em; color: #8a6820;
+    display: flex; align-items: center; gap: 9px;
+}
+.field label::before { content: ""; width: 6px; height: 6px; background: #8a6820; transform: rotate(45deg); flex: none; }
+.section .field input, .section .field textarea {
+    --fc: #b08d3c;
+    border: 1px solid rgba(138, 104, 32, .5); border-radius: 2px; padding: 15px 16px;
+    font-family: var(--serif); font-size: 18px; letter-spacing: .01em; color: #123a2e;
+    background:
+        linear-gradient(var(--fc), var(--fc)) left 5px top 5px / 10px 1.5px no-repeat,
+        linear-gradient(var(--fc), var(--fc)) left 5px top 5px / 1.5px 10px no-repeat,
+        linear-gradient(var(--fc), var(--fc)) right 5px top 5px / 10px 1.5px no-repeat,
+        linear-gradient(var(--fc), var(--fc)) right 5px top 5px / 1.5px 10px no-repeat,
+        linear-gradient(var(--fc), var(--fc)) left 5px bottom 5px / 10px 1.5px no-repeat,
+        linear-gradient(var(--fc), var(--fc)) left 5px bottom 5px / 1.5px 10px no-repeat,
+        linear-gradient(var(--fc), var(--fc)) right 5px bottom 5px / 10px 1.5px no-repeat,
+        linear-gradient(var(--fc), var(--fc)) right 5px bottom 5px / 1.5px 10px no-repeat,
+        linear-gradient(180deg, rgba(255, 253, 244, .8), rgba(244, 248, 236, .75));
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55), inset 0 0 0 4px rgba(138, 104, 32, .16);
+    transition: border-color .3s, box-shadow .3s, --fc .3s;
+}
+.section .field textarea { min-height: 140px; }
+.section .field input:focus, .section .field textarea:focus {
+    --fc: #0b8a68; border-color: #0b8a68;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .7), inset 0 0 0 4px rgba(11, 138, 104, .35), 0 0 0 3px rgba(11, 138, 104, .12), 0 6px 20px rgba(11, 138, 104, .14);
+}
+.section .field ::placeholder { font-family: var(--serif); font-style: italic; color: #86a597; }
+
+/* stats: diamond dividers */
+.section .stat { position: relative; }
+.section .stat::after {
+    content: ""; position: absolute; right: -4px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+    background: #8a6820; transform: rotate(45deg);
+}
+.section .stat:last-child::after { content: none; }
+.section .stat span { font-family: var(--brush); font-weight: 500; }
+@media (max-width: 900px) { .section .stat::after { content: none; } }

@@ -1,0 +1,29 @@
+/* ==========================================================
+   Red seal (ấn son) stamped on the corner of every scroll.
+   Letters are Vietnamese (K I / Ê N = "Kiên"), carved in white.
+   ========================================================== */
+.seal-stamp {
+    position: absolute; right: 46px; bottom: 30px; width: 90px; height: 90px; z-index: 2;
+    --rot: -5deg; transform: rotate(var(--rot));
+    pointer-events: none;
+    filter: drop-shadow(0 0 .7px rgba(120, 12, 10, .55));
+}
+.seal-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* the stamp is pressed down once the scroll has finished opening */
+html.scroll-ready .section > .seal-stamp { opacity: 0; transition: none; }
+html.scroll-ready .section.open > .seal-stamp { animation: stampIn .8s cubic-bezier(.2, 1.5, .4, 1) 1.8s forwards; }
+@keyframes stampIn {
+    0%   { opacity: 0;   transform: scale(2) rotate(calc(var(--rot) + 12deg)); }
+    55%  { opacity: .98; transform: scale(.92) rotate(var(--rot)); }
+    100% { opacity: .93; transform: scale(1) rotate(var(--rot)); }
+}
+
+/* the big faint numeral moves to the opposite corner to make room */
+.section::after { right: auto; left: 56px; }
+
+@media (max-width: 900px) { .seal-stamp { width: 72px; height: 72px; right: 28px; bottom: 22px; } }
+@media (max-width: 600px) { .seal-stamp { width: 58px; height: 58px; right: 16px; bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+    html.scroll-ready .section > .seal-stamp, html.scroll-ready .section.open > .seal-stamp { opacity: .93 !important; animation: none !important; }
+}

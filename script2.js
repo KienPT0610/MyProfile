@@ -4,7 +4,7 @@ var sakura = document.getElementById('sakura');
 var blursArray = ['0', '4px', '5px'];
 var width = document.documentElement.clientWidth;
 var height = document.documentElement.clientHeight;
-var count = 100;
+var count = 45;
 var bodersArray = ['50%', '70%'];
 var colorsArray = ['#FF6b6B'];
 var img = document.createElement("img");
@@ -23,7 +23,7 @@ function createElementRandom() {
         
         var div = document.createElement('div');
         // div.appendChild(img);
-        div.style.backgroundColor = "#FFCCCC";
+        div.style.backgroundColor = "#c9f4e1";
         div.style.position = 'absolute';
         div.style.width = widthElement + 'px';
         div.style.height = widthElement + 'px';
