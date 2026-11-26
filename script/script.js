@@ -1,3 +1,12 @@
+/* Phone detection (small screen, touch-first, or a phone user agent). Tablets and desktops are not phones.
+   Used to skip the heavy decorative effects: the flying dragon/phoenix and the seal-stamping part of the intro. */
+(function () {
+    var mm = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+    var small = Math.min(window.screen ? window.screen.width : 9999, window.screen ? window.screen.height : 9999) < 700;
+    window.IS_PHONE = mm("(max-width: 600px)") || (mm("(pointer: coarse)") && small) || /Android.+Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+    if (window.IS_PHONE) document.documentElement.classList.add("is-phone");
+})();
+
 document.documentElement.classList.add("scroll-ready");
 
 function openTab(index) {
@@ -81,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (fan) {
             setTimeout(function () { fan.open(); }, 500);
             setTimeout(function () { fan.paint(); }, 1800);
-            if (window.SealArt) {
+            if (window.SealArt && !window.IS_PHONE) {
                 // seal pressed on the lower-right of the fan, leaving the red "KIÊN" print
                 var spin = intro.querySelector(".fan-spin");
                 var print = document.createElement("div");
